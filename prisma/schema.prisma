@@ -20,3 +20,12 @@ model Todo{
   updatedAt DateTime @updatedAt
 
 }
+
+model Employee{
+  id String @id @default(uuid())
+  name String @db.VarChar
+  isAdmin Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  roles String[] @default([])
+}
